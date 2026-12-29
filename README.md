@@ -33,8 +33,8 @@ Zero-shot results of the released checkpoint, reproduced with `evaluate.py` in t
 | **SentZero** | **0.889** | **0.839** | **0.861** | **0.843** | 0.904 | **0.732** | **0.922** |
 
 <p align="center">
-  <img src="assets/attention_example_1.png" width="48%" alt="Attention map example" />
-  <img src="assets/attention_example_2.png" width="48%" alt="Attention map example" />
+  <img src="assets/attention_example_1.png" width="45%" alt="Attention map example" />
+  <img src="assets/attention_example_2.png" width="45%" alt="Attention map example" />
 </p>
 <p align="center"><em>Attention maps of text prompts on ChestXDet10 (green: ground-truth boxes).</em></p>
 
