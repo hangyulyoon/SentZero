@@ -1,0 +1,75 @@
+# SentZero pretraining configuration (the setting of the paper).
+# Any value can be overridden on the command line, e.g.
+#   python train.py data.root=/data/cxr train.output_dir=outputs/run1
+
+model:
+  vision_model_name: microsoft/rad-dino-maira-2
+  text_model_name: sentence-transformers/all-mpnet-base-v2
+  image_size: 518              # 37 x 37 patches
+  lora_r: 16                   # LoRA on the vision backbone
+  lora_alpha: 48
+  fusion_layers: [3, 6, 9]     # multi-layer feature aggregation ([] to disable)
+  num_align_layers: 4          # trainable transformer blocks after the backbone
+  use_modulation: true         # sentence-conditioned residual modulation
+  softmax_temperature: 0.1            # tau_a = tau_l
+  fn_strategy: attraction      # attraction (ours) | masking | transition | none
+  fn_loss_weight: 0.01         # lambda_fn
+  fn_patch_ratio: 0.2          # top-M% patches attracted to a false-negative sentence
+
+data:
+  root: /path/to/cxr_datasets
+  train_file: MIMIC-CXR/train.json
+  val_file: MIMIC-CXR/validate.json
+  image_dir: MIMIC-CXR/mimic-cxr-jpg/2.1.0/files
+  exclude_file: MS-CXR/test.json   # MS-CXR test images are removed from the training set
+  add_mapping: true                # abstract-level sentence mapping
+
+seed: 42
+early_stopping_patience: 3
+
+# passed to transformers.TrainingArguments; 4 GPUs x 64 = batch size 256
+train:
+  output_dir: outputs/sentzero
+  per_device_train_batch_size: 64
+  per_device_eval_batch_size: 64
+  num_train_epochs: 20
+  learning_rate: 1.0e-4
+  weight_decay: 0.05
+  max_grad_norm: 1.0
+  lr_scheduler_type: cosine
+  warmup_steps: 50
+  bf16: true
+  bf16_full_eval: true
+  eval_strategy: epoch
+  save_strategy: epoch
+  metric_for_best_model: eval_loss
+  load_best_model_at_end: true
+  prediction_loss_only: true
+  logging_steps: 10
+  dataloader_num_workers: 4
+  dataloader_persistent_workers: true
+  remove_unused_columns: false
+  ddp_find_unused_parameters: true
+  report_to: none
+
+# DeepSpeed ZeRO stage 2 (set `deepspeed: null` to train with plain PyTorch DDP)
+deepspeed:
+  zero_optimization:
+    stage: 2
+    allgather_partitions: true
+    allgather_bucket_size: 5.0e8
+    overlap_comm: true
+    reduce_scatter: true
+    reduce_bucket_size: 5.0e8
+    contiguous_gradients: true
+  bf16:
+    enabled: true
+  train_micro_batch_size_per_gpu: auto
+  train_batch_size: auto
+
+# zero-shot benchmarks used by evaluate.py
+eval:
+  classification: [OpenI, ChestXray14, PadChest, ChestXDet10, CheXpert]
+  grounding: [ChestXDet10, MS-CXR]
+  batch_size: 32
+  num_workers: 4

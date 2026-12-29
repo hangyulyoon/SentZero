@@ -1,0 +1,12 @@
+torch>=2.2
+transformers>=4.39
+peft>=0.9
+accelerate
+deepspeed          # optional: only for training with the DeepSpeed ZeRO-2 setting of the paper
+omegaconf
+numpy
+pandas
+scikit-learn
+opencv-python-headless
+pillow
+tqdm

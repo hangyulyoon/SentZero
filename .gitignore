@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.env
+
+# experiment outputs
+outputs/
+demo_outputs/
+results*.json
+wandb/
+*.safetensors
+*.pt
+*.pth
