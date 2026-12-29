@@ -27,7 +27,7 @@ Radiology reports describe a narrow set of findings, so the same clinical statem
 
 Zero-shot results of the released checkpoint, reproduced with `evaluate.py` in this repository.
 
-| | OpenI | ChestXray14 | PadChest | ChestXDet10 | CheXpert | ChestXDet10 | MS-CXR |
+| | OpenI | ChestXray14 | PadChest | CXD10<br>(classification) | CheXpert | CXD10<br>(grounding) | MS-CXR |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | CARZero (CVPR'24) | 0.838 | 0.811 | 0.810 | 0.796 | **0.923** | 0.543 | 0.749 |
 | RadZero (NeurIPS'25) | 0.847 | 0.804 | 0.841 | 0.787 | 0.900 | 0.622 | 0.844 |
