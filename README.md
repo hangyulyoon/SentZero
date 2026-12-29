@@ -26,7 +26,6 @@ Zero-shot results of the released checkpoint, reproduced with `evaluate.py` in t
 
 | | OpenI | ChestXray14 | PadChest | ChestXDet10 | CheXpert | ChestXDet10 | MS-CXR |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| | AUROC | AUROC | AUROC | AUROC | AUROC | Pointing | Pointing |
 | CARZero (CVPR'24) | 0.838 | 0.811 | 0.810 | 0.796 | **0.923** | 0.543 | 0.749 |
 | RadZero (NeurIPS'25) | 0.847 | 0.804 | 0.841 | 0.787 | 0.900 | 0.622 | 0.844 |
 | CoNNs (MICCAI'26) | 0.871 | 0.819 | 0.835 | 0.825 | 0.920 | 0.656 | 0.872 |
