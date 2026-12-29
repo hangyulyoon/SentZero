@@ -1,6 +1,6 @@
 <div align="center">
 
-# SentZero - An Enhanced Sentence-Centric Vision-Language Pretraining for Multi-Task Zero-Shot Chest X-Ray Analysis (ICLR 2027)
+# SentZero - An Enhanced Sentence-Centric Vision-Language Pretraining for Multi-Task Zero-Shot Chest X-Ray Analysis \\ (ICLR 2027)
 
 Hangyul Yoon, Hyungyung Lee, Edward Choi, Eunho Yang
 
