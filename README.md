@@ -4,7 +4,7 @@
 
 Hangyul Yoon, Hyungyung Lee, Edward Choi, Eunho Yang
 
-[![arXiv](https://img.shields.io/badge/arXiv-SentZero-red?logo=arxiv)](https://arxiv.org/abs/2609.34479)  [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97_Model-VisionCoach--7B-ffc107?color=ffc107&logoColor=white)](https://huggingface.co/hangyulmd/SentZero)
+[![arXiv](https://img.shields.io/badge/arXiv-2609.34479-red?logo=arxiv)](https://arxiv.org/abs/2609.34479)  [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97_Model-SentZero-ffc107?color=ffc107&logoColor=white)](https://huggingface.co/hangyulmd/SentZero)
 
 </div>
 
