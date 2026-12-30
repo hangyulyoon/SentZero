@@ -2,7 +2,7 @@
 
 # [ICLR 2027] SentZero - An Enhanced Sentence-Centric Vision-Language Pretraining for Multi-Task Zero-Shot Chest X-Ray Analysis 
 
-[Hangyul Yoon](hangyulyoon.github.io)<sup>1</sup>, [Hyungyung Lee](https://ttumyche.github.io/)<sup>2</sup>, [Edward Choi](https://mp2893.com/index.html)<sup>1</sup>, [Eunho Yang](https://mli.kaist.ac.kr/)<sup>1</sup>
+[Hangyul Yoon](https://hangyulyoon.github.io)<sup>1</sup>, [Hyungyung Lee](https://ttumyche.github.io/)<sup>2</sup>, [Edward Choi](https://mp2893.com/index.html)<sup>1</sup>, [Eunho Yang](https://mli.kaist.ac.kr/)<sup>1</sup>
 
 <sup>1</sup> Korea Advanced Institute of Science & Technology (KAIST), South Korea<br>
 <sup>2</sup> Agency for Science, Technology and Research (A*STAR), Singapore
